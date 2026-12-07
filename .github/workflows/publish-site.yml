@@ -1,0 +1,27 @@
+name: Publish Pelican Breeze site
+on:
+  push:
+    paths:
+      - "pelican-site (2).tar.gz"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract website files
+        run: |
+          tar -xzf "pelican-site (2).tar.gz" -C .
+          rm "pelican-site (2).tar.gz"
+          test -s index.html
+          test -d assets
+      - name: Commit website source and assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Pelican Breeze website source and assets"
+          git push
