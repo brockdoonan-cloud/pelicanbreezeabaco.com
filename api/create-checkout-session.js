@@ -12,6 +12,8 @@ export default async function handler(req, res) {
     if (nights < 7 || start < today) return res.status(400).json({ error: 'A minimum seven-night stay is required, and arrival must be in the future.' });
     if (Number(guests) < 1 || Number(guests) > 6) return res.status(400).json({ error: 'Maximum occupancy is six guests.' });
     const rentalCents = nights * 70000;
+    const cleaningCents = 20000;
+    const bookingFeeCents = Math.round((rentalCents + cleaningCents) * 0.03);
     const form = new URLSearchParams();
     form.set('mode', 'payment');
     form.set('success_url', 'https://pelicanbreezeabaco.com/?payment=success&session_id={CHECKOUT_SESSION_ID}');
@@ -28,6 +30,16 @@ export default async function handler(req, res) {
     form.set('line_items[1][price_data][unit_amount]', '50000');
     form.set('line_items[1][price_data][product_data][name]', 'Refundable security deposit');
     form.set('line_items[1][price_data][product_data][description]', 'USD $500 refundable after checkout, subject to property inspection and rental agreement');
+    form.set('line_items[2][quantity]', '1');
+    form.set('line_items[2][price_data][currency]', 'usd');
+    form.set('line_items[2][price_data][unit_amount]', String(cleaningCents));
+    form.set('line_items[2][price_data][product_data][name]', 'Cleaning fee');
+    form.set('line_items[2][price_data][product_data][description]', 'One-time cleaning fee');
+    form.set('line_items[3][quantity]', '1');
+    form.set('line_items[3][price_data][currency]', 'usd');
+    form.set('line_items[3][price_data][unit_amount]', String(bookingFeeCents));
+    form.set('line_items[3][price_data][product_data][name]', '3% booking fee');
+    form.set('line_items[3][price_data][product_data][description]', '3% of the rental subtotal plus cleaning fee');
     form.set('metadata[property]', 'Pelican Breeze');
     form.set('metadata[arrival]', arrival);
     form.set('metadata[departure]', departure);
@@ -37,6 +49,8 @@ export default async function handler(req, res) {
     form.set('metadata[guest_contact]', String(contact).slice(0, 200));
     form.set('metadata[guest_message]', String(message || '').slice(0, 450));
     form.set('metadata[rental_amount_cents]', String(rentalCents));
+    form.set('metadata[cleaning_fee_cents]', String(cleaningCents));
+    form.set('metadata[booking_fee_cents]', String(bookingFeeCents));
     form.set('metadata[refundable_deposit_cents]', '50000');
     const stripeResponse = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
