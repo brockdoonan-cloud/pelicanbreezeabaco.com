@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pelicanbreezeabaco.com/sitemap.xml
