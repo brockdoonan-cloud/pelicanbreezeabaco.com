@@ -12,7 +12,56 @@
 <meta name="theme-color" content="#123f42">
 <link rel="canonical" href="https://pelicanbreezeabaco.com/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VacationRental","name":"Pelican Breeze","description":"600 sq ft air-conditioned tiny home in Marsh Harbour, Abaco, with pool and private marina dock access.","address":{"@type":"PostalAddress","addressLocality":"Marsh Harbour","addressRegion":"Abaco","addressCountry":"BS"},"geo":{"@type":"GeoCoordinates","latitude":26.550507,"longitude":-77.064613},"numberOfBedrooms":3,"occupancy":{"@type":"QuantitativeValue","maxValue":6},"containsPlace":[{"@type":"Accommodation","name":"Indoor bathroom with shower"},{"@type":"Place","name":"Enclosed outdoor shower and toilet"}],"priceRange":"USD 700 per night"}
+{
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  "identifier": "pelican-breeze-marsh-harbour-abaco",
+  "name": "Pelican Breeze",
+  "description": "A private tiny house on 3 acres at the tip of Marsh Harbour, Abaco, Bahamas. Sleeps up to six with private marina access, a pool, Starlink internet, and 3 queen beds.",
+  "additionalType": "House",
+  "image": [
+    "https://pelicanbreezeabaco.com/assets/IMG_6551.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6555.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6570.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6572.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6578.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6580.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6582.webp",
+    "https://pelicanbreezeabaco.com/assets/IMG_6556.webp"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Marsh Harbour",
+    "addressRegion": "Abaco",
+    "addressCountry": "BS"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 26.550507,
+    "longitude": -77.064613
+  },
+  "containsPlace": {
+    "@type": "Accommodation",
+    "additionalType": "EntirePlace",
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "value": 6
+    },
+    "bed": {
+      "@type": "BedDetails",
+      "numberOfBeds": 3,
+      "typeOfBed": "Queen"
+    },
+    "amenityFeature": [
+      {"@type": "LocationFeatureSpecification", "name": "ac", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "pool", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "wifi", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "kitchen", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "private marina dock access", "value": "Boats up to 80 ft; Type 3R 200-amp shore power connection"}
+    ]
+  },
+  "priceRange": "USD 700 per night"
+}
 </script>
 <style>
 :root{--ink:#183c3d;--teal:#1e6663;--sea:#dcece7;--sand:#f4efe5;--gold:#c38d51;--muted:#687a75}
