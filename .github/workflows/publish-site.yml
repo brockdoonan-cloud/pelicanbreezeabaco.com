@@ -2,7 +2,7 @@ name: Publish Pelican Breeze site
 on:
   push:
     paths:
-      - "pelican-site (2).tar.gz"
+      - ".trigger-publish"
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,7 @@ jobs:
         run: |
           tar -xzf "pelican-site (2).tar.gz" -C .
           rm "pelican-site (2).tar.gz"
+          rm -f .trigger-publish
           test -s index.html
           test -d assets
       - name: Commit website source and assets
