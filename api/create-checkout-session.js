@@ -1,3 +1,5 @@
+import { checkCalendarAvailability, calendarConfigured } from '../lib/google-calendar.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'Secure checkout is not configured yet. Please contact the owner.' });
@@ -11,6 +13,15 @@ export default async function handler(req, res) {
     const today = new Date(); today.setUTCHours(0,0,0,0);
     if (nights < 7 || start < today) return res.status(400).json({ error: 'A minimum seven-night stay is required, and arrival must be in the future.' });
     if (Number(guests) < 1 || Number(guests) > 6) return res.status(400).json({ error: 'Maximum occupancy is six guests.' });
+    if (calendarConfigured()) {
+      try {
+        const availability = await checkCalendarAvailability(arrival, departure);
+        if (!availability.available) return res.status(409).json({ error: 'Those dates are already booked. Please choose different dates.' });
+      } catch (calendarError) {
+        console.error('Google Calendar checkout check failed:', calendarError.message);
+        return res.status(503).json({ error: 'We could not confirm availability right now. Please try again shortly or contact the owner.' });
+      }
+    }
     const rentalCents = nights * 70000;
     const cleaningCents = 20000;
     const bookingFeeCents = Math.round((rentalCents + cleaningCents) * 0.03);
